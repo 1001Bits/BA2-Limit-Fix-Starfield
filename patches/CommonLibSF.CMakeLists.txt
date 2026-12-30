@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.23)
+
+# CMake shim for libxse/commonlibsf, whose upstream build uses xmake.
+project(commonlibsf LANGUAGES CXX)
+
+if(NOT TARGET commonlib-shared)
+    add_subdirectory(lib/commonlib-shared)
+endif()
+
+file(GLOB_RECURSE COMMONLIBSF_SRC CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+file(GLOB_RECURSE COMMONLIBSF_HDR CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h")
+
+add_library(commonlibsf STATIC ${COMMONLIBSF_SRC} ${COMMONLIBSF_HDR})
+add_library(CommonLibSF::CommonLibSF ALIAS commonlibsf)
+
+target_compile_features(commonlibsf PUBLIC cxx_std_23)
+target_include_directories(commonlibsf PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(commonlibsf PUBLIC commonlib-shared)
+target_precompile_headers(commonlibsf PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/SFSE/Impl/PCH.h")
+
+if(MSVC)
+    target_compile_options(commonlibsf PRIVATE
+        /utf-8 /permissive- /Zc:preprocessor /Zc:__cplusplus /MP /W4)
+endif()

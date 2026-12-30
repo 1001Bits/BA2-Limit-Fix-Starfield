@@ -1,0 +1,62 @@
+cmake_minimum_required(VERSION 3.23)
+
+# CMake shim for libxse/commonlib-shared, whose upstream build uses xmake.
+project(commonlib-shared LANGUAGES CXX)
+
+file(GLOB_RECURSE COMMONLIB_SHARED_SRC CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+file(GLOB_RECURSE COMMONLIB_SHARED_HDR CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h")
+
+add_library(commonlib-shared STATIC
+    ${COMMONLIB_SHARED_SRC} ${COMMONLIB_SHARED_HDR})
+add_library(commonlib::shared ALIAS commonlib-shared)
+
+target_compile_features(commonlib-shared PUBLIC cxx_std_23)
+target_include_directories(commonlib-shared PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+find_package(spdlog REQUIRED CONFIG)
+target_link_libraries(commonlib-shared PUBLIC spdlog::spdlog_header_only)
+target_link_libraries(commonlib-shared PUBLIC
+    advapi32 bcrypt d3d11 d3dcompiler dbghelp dxgi ole32 shell32 user32
+    version ws2_32)
+
+target_compile_definitions(commonlib-shared PUBLIC
+    SPDLOG_WCHAR_TO_UTF8_SUPPORT)
+
+if(MSVC)
+    target_compile_options(commonlib-shared PRIVATE
+        /utf-8 /permissive- /Zc:preprocessor /Zc:__cplusplus /MP /W4)
+    target_compile_definitions(commonlib-shared PUBLIC
+        UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN NOGDI)
+endif()
+
+option(COMMONLIB_OPTION_INI "Enable REX::INI settings store" OFF)
+option(COMMONLIB_OPTION_JSON "Enable REX::JSON settings store" OFF)
+option(COMMONLIB_OPTION_TOML "Enable REX::TOML settings store" OFF)
+option(COMMONLIB_OPTION_XBYAK "Enable xbyak-backed Trampoline" OFF)
+
+if(COMMONLIB_OPTION_INI)
+    find_package(simpleini REQUIRED CONFIG)
+    target_link_libraries(commonlib-shared PUBLIC simpleini::simpleini)
+    target_compile_definitions(commonlib-shared PUBLIC COMMONLIB_OPTION_INI=1)
+endif()
+
+if(COMMONLIB_OPTION_JSON)
+    find_package(glaze REQUIRED CONFIG)
+    target_link_libraries(commonlib-shared PUBLIC glaze::glaze)
+    target_compile_definitions(commonlib-shared PUBLIC COMMONLIB_OPTION_JSON=1)
+endif()
+
+if(COMMONLIB_OPTION_TOML)
+    find_package(toml11 REQUIRED CONFIG)
+    target_link_libraries(commonlib-shared PUBLIC toml11::toml11)
+    target_compile_definitions(commonlib-shared PUBLIC COMMONLIB_OPTION_TOML=1)
+endif()
+
+if(COMMONLIB_OPTION_XBYAK)
+    find_package(xbyak REQUIRED CONFIG)
+    target_link_libraries(commonlib-shared PUBLIC xbyak::xbyak)
+    target_compile_definitions(commonlib-shared PUBLIC COMMONLIB_OPTION_XBYAK=1)
+endif()

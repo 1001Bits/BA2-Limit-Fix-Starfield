@@ -1,0 +1,68 @@
+# Local agent and editor state
+/.vs/
+/.idea/
+/.vscode/
+
+# Build trees and dependency checkouts
+/build*/
+/cmake-build-*/
+/out/
+/external/
+/vcpkg_installed/
+**/CMakeFiles/
+**/Testing/
+**/_deps/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+CMakeUserPresets.json
+*.sln
+*.vcxproj*
+*.user
+*.suo
+*.obj
+*.pch
+*.iobj
+*.ipdb
+*.lib
+*.exp
+*.dll
+*.pdb
+*.exe
+*.ilk
+
+# Packaging and runtime evidence
+/package/
+/dist/
+/.packaging-work/
+/.tmp/
+/.re_tmp/
+*.log
+*.dmp
+*.mdmp
+*.status.json
+*.dbwin.jsonl
+BA2LimitReached_*.txt
+BA2Count*.txt
+
+# Local integration harness and proprietary/generated fixtures
+/Daytripper src/
+/test-fixture/
+/tools/hidden-desktop/
+/tools/Install-BA2BoundaryMO2.ps1
+/tools/Launch-BA2BoundaryHiddenDesktop.ps1
+/tools/New-BA2BoundaryFixture.ps1
+*.ba2
+*.swf
+*.dds
+*.zip
+*.7z
+
+# Python and operating-system noise
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+Desktop.ini

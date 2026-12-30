@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "ba2-limit-sf",
+  "version-string": "1.0.0",
+  "homepage": "https://github.com/1001Bits/BA2-Limit-Fix-Starfield",
+  "description": "SFSE plugin extending Starfield's BA2 archive index to 16 bits",
+  "dependencies": [
+    "spdlog",
+    "xbyak"
+  ],
+  "builtin-baseline": "36118ef68885436fd2a999188216337365856ad4"
+}
